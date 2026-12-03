@@ -1,0 +1,10 @@
+prefix=@prefix@
+exec_prefix=@exec_prefix@
+libdir=@libdir@
+includedir=@includedir@
+
+Name: minivi
+Description: UTF-8 buffer engine for MiniVi
+Version: @PACKAGE_VERSION@
+Libs: -L${libdir} -lminivi
+Cflags: -I${includedir}/minivi

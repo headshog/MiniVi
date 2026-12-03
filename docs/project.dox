@@ -1,0 +1,42 @@
+/**
+@page architecture Project overview and design
+
+MiniVi is a deliberately small, single-buffer modal text editor, not a Vim clone
+with full command compatibility. It is an independent final-course project.
+
+@section layers Components
+- The public minivi.h interface and libminivi.so.0 implement the text model,
+  UTF-8 validation/navigation, edits, a single undo/redo snapshot, search and I/O.
+- The ncursesw application implements NORMAL, INSERT and command/search input.
+  It calls the shared library rather than compiling a second copy of the engine.
+- GNU gettext localizes help, diagnostics, mode names and status messages.
+- Check tests exercise the engine; Python pseudo-terminal tests exercise the UI.
+
+@section behavior Editing model
+Buffers contain valid UTF-8 without embedded NUL, up to 10 MiB. Cursor offsets
+are byte offsets at code-point boundaries. Vertical movement counts code points;
+screen rendering accounts for wide characters and eight-column tabs. Combining
+sequences are not treated as indivisible grapheme clusters. A trailing newline
+creates an empty final buffer line, without altering the file's contents.
+
+The u key swaps text/cursor with one previous edit; repeating it redoes that edit.
+Modified state is computed against the last successful load/save, including undo
+after a save. Searches are case-sensitive, exact UTF-8 substring matches and wrap.
+
+@section storage Files and safety
+Load rejects symlinks, non-regular files, invalid UTF-8, NUL and oversized input.
+A missing file starts a new empty buffer. Save writes a temporary file in the
+destination directory, syncs and closes it, then renames it over the destination.
+On a reported pre-rename error, the old file remains intact and the temporary
+file is removed. New files use 0600; existing regular permission bits are kept.
+This is not a crash-recovery or concurrent-edit detection system. Parent-directory
+fsync, ACL/xattr/ownership preservation, swap files, multiple buffers, syntax
+highlighting, plugins and full Vim command compatibility are outside the scope.
+
+@section packaging Installation
+Autotools supports separate build directories, configurable prefix and DESTDIR.
+Libtool builds a versioned shared library. The ALT spec splits the executable
+with its messages/manual/HTML, the ABI-0 runtime library, and development files.
+Gear archives the committed project snapshot using .gear/rules. No server starts
+automatically during build or installation.
+*/

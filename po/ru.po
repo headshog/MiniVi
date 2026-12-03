@@ -1,0 +1,76 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: minivi 0.1.0\n"
+"Report-Msgid-Bugs-To: craaaaaachind@gmail.com\n"
+"PO-Revision-Date: 2026-12-01 21:00+0300\n"
+"Last-Translator: headshog <craaaaaachind@gmail.com>\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Usage: minivi [OPTION...] [FILE]\nA small UTF-8 modal editor with a shared buffer library.\n\nOptions:\n  -R, --read-only   Disable editing and saving.\n      --dump        Print FILE without opening the terminal UI.\n  -h, --help        Show help and exit.\n  -V, --version     Show version and exit.\n      --help-md     Generate the English Doxygen main page.\n\nNORMAL: h/j/k/l or arrows, 0/$, gg/G, i/a/o, x, dd, u, /text, n.\nINSERT: type text; Backspace deletes; Esc returns to NORMAL.\nCOMMAND: :w [file], :q, :q!, :wq [file].\nThe u key toggles one undo/redo snapshot. Buffers are limited to 10 MiB."
+msgstr "Использование: minivi [ПАРАМЕТР...] [ФАЙЛ]\nНебольшой модальный редактор UTF-8 с динамической библиотекой буфера.\n\nПараметры:\n  -R, --read-only   Отключить редактирование и сохранение.\n      --dump        Вывести ФАЙЛ без терминального интерфейса.\n  -h, --help        Показать справку и выйти.\n  -V, --version     Показать версию и выйти.\n      --help-md     Создать главную страницу Doxygen на английском.\n\nОБЫЧНЫЙ: h/j/k/l или стрелки, 0/$, gg/G, i/a/o, x, dd, u, /текст, n.\nВСТАВКА: ввод текста; Backspace удаляет; Esc возвращает ОБЫЧНЫЙ режим.\nКОМАНДЫ: :w [файл], :q, :q!, :wq [файл].\nКлавиша u переключает одну отмену/повтор. Размер буфера — до 10 МиБ."
+
+msgid "Terminal too small"
+msgstr "Терминал слишком мал"
+
+msgid "INSERT"
+msgstr "ВСТАВКА"
+
+msgid "NORMAL"
+msgstr "ОБЫЧНЫЙ"
+
+msgid "[No name]"
+msgstr "[Без имени]"
+
+msgid " [RO]"
+msgstr " [ЧТЕНИЕ]"
+
+msgid "Read-only mode"
+msgstr "Режим чтения"
+
+msgid "Use :w FILE to choose a filename"
+msgstr "Укажите имя файла командой :w ФАЙЛ"
+
+#, c-format
+msgid "Cannot save: %s"
+msgstr "Не удалось сохранить: %s"
+
+#, c-format
+msgid "Saved %zu bytes"
+msgstr "Сохранено байт: %zu"
+
+msgid "i: insert | :w save | :q quit | / search"
+msgstr "i: вставка | :w запись | :q выход | / поиск"
+
+msgid "Match found"
+msgstr "Совпадение найдено"
+
+msgid "Pattern not found"
+msgstr "Текст не найден"
+
+msgid "Unsaved changes; use :q! to discard"
+msgstr "Несохранённые изменения; :q! — выход без записи"
+
+msgid "Unknown command"
+msgstr "Неизвестная команда"
+
+#, c-format
+msgid "Editing failed: %s"
+msgstr "Ошибка редактирования: %s"
+
+msgid "Invalid option; try --help.\n"
+msgstr "Неизвестный параметр; попробуйте --help.\n"
+
+msgid "Expected at most one filename; --dump needs a file.\n"
+msgstr "Ожидается не более одного имени; для --dump нужен файл.\n"
+
+#, c-format
+msgid "Cannot open %s: %s\n"
+msgstr "Не удалось открыть %s: %s\n"
+
+msgid "Interactive mode needs a terminal.\n"
+msgstr "Для интерактивного режима нужен терминал.\n"

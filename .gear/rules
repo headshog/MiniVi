@@ -1,0 +1,2 @@
+spec: minivi.spec
+tar.gz: . name=@name@-@version@
